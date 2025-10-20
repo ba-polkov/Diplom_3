@@ -1,0 +1,1 @@
+{'success': True, 'user': {'email': 'jessecarlson@hotmail.com', 'name': 'Раиса'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjY1ODJkN2VkMDAxYzUzNzk1NSIsImlhdCI6MTc2MDk5NzIyMSwiZXhwIjoxNzYwOTk4NDIxfQ.7cfiHO8P2BAvxagnOldXPaIThLvzKXLZVEMgJbTVqAI', 'refreshToken': 'ffb8b434601d5f04e2b2f934766a9b86d3d06a8f4c9104d8000d3a708c21c4b7167eab0072ad9b86'}

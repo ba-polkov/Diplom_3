@@ -1,0 +1,1 @@
+{'success': True, 'user': {'email': 'laurensoto@gmail.com', 'name': 'Устин'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjRkODJkN2VkMDAxYzUzNzk1MiIsImlhdCI6MTc2MDk5NzE5NywiZXhwIjoxNzYwOTk4Mzk3fQ.4jMKMsjGpV2VpX9p4WBBo2zzRGvcFTzONezq3zxc7p4', 'refreshToken': '3e955bf5e44eed3533068a22902dc0ac469eea77b213232b67e813360ff4d6df06a958d8b8ed0bc5'}

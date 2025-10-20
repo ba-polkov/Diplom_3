@@ -1,0 +1,1 @@
+{'success': True, 'user': {'email': 'donald47@yahoo.com', 'name': 'Викентий'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjdhODJkN2VkMDAxYzUzNzk1NyIsImlhdCI6MTc2MDk5NzI0MiwiZXhwIjoxNzYwOTk4NDQyfQ.nBopv70rghJkBcNJHtMUBYmsRunXn2xKNKXKYXEVasY', 'refreshToken': '9dde6217874524f17ed483aab07940a6ad2d34efee32deabb6e907bfc81990498b817464d66ad87b'}
