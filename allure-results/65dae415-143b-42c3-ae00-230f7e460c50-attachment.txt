@@ -1,1 +1,0 @@
-{'success': True, 'user': {'email': 'daniel39@yahoo.com', 'name': 'Дмитрий'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjE4ODJkN2VkMDAxYzUzNzk0ZSIsImlhdCI6MTc2MDk5NzE0NCwiZXhwIjoxNzYwOTk4MzQ0fQ.slLARbzAqGeVOQXiiF9y2zf8GApd5SdBJGfCV5mMcWo', 'refreshToken': '967e67d61a9b757c938fdb257883fc5f463315cfd361eda939dba0f9e075e80d823cef1cf08bab44'}

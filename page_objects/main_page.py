@@ -1,5 +1,6 @@
 from page_objects.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
+from locators.feed_page_locators import FeedPageLocators
 import allure
 
 
@@ -80,4 +81,28 @@ class MainPage(BasePage):
     def click_on_button_close_confirmation_modal(self):
         self.check_element_is_clickable(MainPageLocators.button_close_confirmation)
         self.click_on_element(MainPageLocators.button_close_confirmation)
+    
+    @allure.step('переход на страницу заказов с ожиданием')
+    def go_to_feed(self):
+        self.click_header_feed_button()
+        self.wait_for_elements_presence(FeedPageLocators.quantity_of_orders)
 
+    @allure.step('Переход на страницу конструктора бургеров')
+    def go_to_constructor(self):
+        self.click_on_button_constructor()
+
+    @allure.step('Выполнение входа в аккаунт')
+    def login_from_main(self):
+        self.click_on_button_login_in_main()
+
+    @allure.step('Добавление ингредиентов в заказ')
+    def add_ingredient_to_order(self):
+        self.drag_and_drop_ingredient_to_order()
+
+    @allure.step('Оформление заказа')
+    def place_order(self):
+        self.click_on_button_make_order()
+
+    @allure.step('Закрытие модального окна подтверждения заказа')
+    def close_order_confirmation(self):
+        self.click_on_button_close_confirmation_modal()

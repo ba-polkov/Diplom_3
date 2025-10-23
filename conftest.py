@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from data import CreateUserData
 from selenium.webdriver.firefox.options import Options 
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
@@ -37,15 +38,11 @@ def generate_user_credentials():
 
 @pytest.fixture 
 def create_new_user_and_delete():
-    payload = {
-        'email':create_random_email(),
-        'password':create_random_password(),
-        'name':create_random_name()
-    }
+    payload = CreateUserData.CREATE_USER_DATA_AND_DELETE
     
     response = requests.post(Urls.user_register, json = payload)
     response_body = response.json()
-    print(response_body)
+    
     yield payload, response_body
     
     access_token = response_body['accessToken']
@@ -56,11 +53,8 @@ def create_new_user_and_delete():
 @allure.title ('Создание пользователя и заказа')
 def create_user_ando_order_and_delete(create_new_user_and_delete):
     access_token = create_new_user_and_delete[1]['accessToken']
-    headers = {'Autjrization':access_token}
-    payload = {'Ingredients': [
-        '61c0c5a71d1f82001bdaaa73', '61c0c5a71d1f82001bdaaa6c',
-        '61c0c5a71d1f82001bdaaa76', '61c0c5a71d1f82001bdaaa79'
-    ]}
+    headers = {'Autorization':access_token}
+    payload = CreateUserData.CREATE_USER_DATA
     
     response_body=requests.post(Urls.order_create, data=payload, headers=headers)
     

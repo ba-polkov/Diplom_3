@@ -1,1 +1,0 @@
-{'success': True, 'user': {'email': 'lshaffer@yahoo.com', 'name': 'Станислав'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjJjODJkN2VkMDAxYzUzNzk1MCIsImlhdCI6MTc2MDk5NzE2NCwiZXhwIjoxNzYwOTk4MzY0fQ.8TdrqwUdM9qJLNYg8OMth3JhU-WxGwlt_kCzaWR1iEo', 'refreshToken': 'ac1c21843ce06e99800fd3a72901efc0aee8c951ac972542fe85e10e4611079fb452b005f562f6fc'}

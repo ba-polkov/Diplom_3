@@ -2,10 +2,12 @@ from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 import allure
+from selenium.webdriver.support import expected_conditions as EC
 
 class BasePage:
     def __init__(self, driver):
         self.driver = driver
+        self.wait = WebDriverWait(driver, 15)
 
     @allure.step('Ожадание загрузки элемента')
     def wait_visibility_of_element(self, locator):
@@ -50,4 +52,14 @@ class BasePage:
     @allure.step('Ожидание смены текста на элементе')
     def wait_for_element_to_change_text(self, locator, value):
         return WebDriverWait(self.driver, 10).until_not(expected_conditions.text_to_be_present_in_element(locator, value))
+    
+    @allure.step('Ожидание присутствия элемнета в DOM')
+    def wait_for_elements_presence(self, locator, timeout=None):
+        wait = WebDriverWait(self.driver, timeout) if timeout else self.wait
+        return wait.until(EC.presence_of_all_elements_located(locator))
+    
+    @allure.step('Ожидаем изменения счетчика')
+    def wait_for_conditions(self, condition_func, timeout = 20):
+        WebDriverWait(self.driver, timeout).until(condition_func)
+
 

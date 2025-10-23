@@ -1,1 +1,0 @@
-{'success': True, 'user': {'email': 'lisaschwartz@gmail.com', 'name': 'Данила'}, 'accessToken': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZjZhZjA1ODJkN2VkMDAxYzUzNzk0YyIsImlhdCI6MTc2MDk5NzEyNSwiZXhwIjoxNzYwOTk4MzI1fQ.RLVvfiEVX6CBQRIcKNybebiSvmkY_E_zTQPLtiO3tZs', 'refreshToken': 'b6599c130d2f6ed89ef1716877421798a99a6619982e3ec22d417598a1178a1528d60639f2cea9d9'}

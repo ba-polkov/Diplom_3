@@ -1,5 +1,4 @@
 from page_objects.base_page import BasePage
-from selenium.webdriver.common.by import By
 from locators.feed_page_locators import FeedPageLocators
 import allure
 
@@ -38,4 +37,33 @@ class FeedPage(BasePage):
     @allure.step('Получение номера последнего заказа в разделе "В работе"')
     def get_order_number_in_feed_progress_section(self):
         return self.get_text_on_element(FeedPageLocators.number_of_order_in_progress)
+    
+    @allure.step('Получение общего количества заказаов и преобразование в int')
+    def get_quantity_of_orders_as_int(self):
+        return int(self.get_quantity_of_orders())
+    
+    @allure.step('Извлечение общего счетчика кол-ва заказов')
+    def get_quantity_of_orders(self):
+        element = self.wait_for_elements_presence(FeedPageLocators.quantity_of_orders)
+        return element.text
+    
+    @allure.step('Ожидание увеличения счетчика общего кол-ва заказов')
+    def wait_for_order_count_to_increase(self, previous_cont):
+        self.wait_for_conditions(
+            lambda d: int(self.get_quantity_of_orders()) > previous_cont)
+        
+    @allure.step('Извлечение дневного счетчика кол-ва заказов')
+    def get_daily_quantity_of_orders(self):
+        element = self.wait_for_elements_presence(FeedPageLocators.daily_quantity_of_orders)
+        return element.text
+    
+    @allure.step('Получение дневного количества заказаов и преобразование в int')
+    def get_daily_quantity_of_orders_as_int(self):
+        return int(self.get_daily_quantity_of_orders())
+    
+    @allure.step('Ожидание увеличения счетчика дневного кол-ва заказов')
+    def wait_for_daily_order_count_to_increase(self, previous_count, timeout=20):
+        self.wait_for_condition(
+            lambda d: int(self.get_daily_quantity_of_orders()) > previous_count, timeout=timeout)
+    
 
