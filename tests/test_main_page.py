@@ -1,0 +1,42 @@
+from page_objects.main_page import MainPage
+from page_objects.feed_page import FeedPage
+import allure
+
+class TestMainPage:
+    @allure.title ('Проверка перехода на Конструктор')
+    def test_navigate_to_constructor_success(self, driver):
+        main_page=MainPage(driver)
+        main_page.click_header_feed_button()
+        main_page.click_on_button_constructor()
+        
+        assert 'Соберите бургер' in main_page.get_text_on_title_of_constructor()
+        
+    @allure.title ('Проверка перхода в Ленту заказов')
+    def test_navigate_to_order_history_success(self, driver):
+        main_page = MainPage(driver)
+        feed_page = FeedPage(driver)
+        main_page.click_header_feed_button()
+        
+        assert feed_page.get_text_on_title_of_orders_list() == 'Лента заказов'
+        
+    @allure.title ('Проверка отображения окна Детали Ингридиента')
+    def test_displaying_modal_window_details_of_ingredient(self, driver):
+        main_page = MainPage(driver)
+        main_page.click_on_ingredient()
+        
+        assert main_page.check_displaying_of_modal_details()
+        
+    @allure.title ('Проверка закрытия окна Детали ингредиента кликом по иконке крестик')
+    def test_close_modal_window_details_of_ingredient_success(self, driver):
+        main_page = MainPage(driver)
+        main_page.click_on_ingredient()
+        main_page.close_modal()
+        
+        assert main_page.check_not_displaying_of_modal_details()
+        
+    @allure.title ('Проверка учеличения счетчика при добавлении ингредиента')
+    def test_changing_counter_for_ingredients_in_order_success(self, driver):
+        main_page = MainPage(driver)
+        main_page.drag_and_drop_ingredient_to_order()
+        
+        assert main_page.get_count_of_ingredients() == '2'
